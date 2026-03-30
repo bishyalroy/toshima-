@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TOSHIMA | Precision Engineered Packaging</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed-variant": "#6b3b00",
+                        "on-error": "#690005",
+                        "inverse-surface": "#eee0d9",
+                        "tertiary-container": "#a29685",
+                        "on-tertiary-container": "#372f22",
+                        "tertiary-fixed": "#efe0cd",
+                        "inverse-primary": "#8d4f00",
+                        "on-secondary": "#333118",
+                        "inverse-on-surface": "#372f2a",
+                        "on-secondary-fixed": "#1d1c06",
+                        "surface-container-high": "#302824",
+                        "primary-fixed": "#ffdcc0",
+                        "on-tertiary": "#372f22",
+                        "surface": "#19120e",
+                        "secondary": "#cbc8a5",
+                        "on-primary-fixed": "#2d1600",
+                        "secondary-fixed": "#e8e4bf",
+                        "surface-tint": "#ffb876",
+                        "surface-bright": "#403733",
+                        "on-surface": "#eee0d9",
+                        "surface-dim": "#19120e",
+                        "on-background": "#eee0d9",
+                        "primary": "#b56133",
+                        "primary-fixed-dim": "#b56133",
+                        "on-secondary-container": "#bab694",
+                        "on-primary-container": "#4a2700",
+                        "surface-container-lowest": "#130d09",
+                        "surface-container-highest": "#3b332f",
+                        "error": "#ffb4ab",
+                        "surface-container": "#251e1a",
+                        "on-primary": "#4b2800",
+                        "on-error-container": "#ffdad6",
+                        "background": "#19120e",
+                        "outline": "#a18d7d",
+                        "secondary-container": "#49482d",
+                        "on-secondary-fixed-variant": "#49482d",
+                        "tertiary": "#d2c4b2",
+                        "on-tertiary-fixed": "#221a0f",
+                        "tertiary-fixed-dim": "#d2c4b2",
+                        "primary-container": "#d98324",
+                        "on-surface-variant": "#d9c2b1",
+                        "error-container": "#93000a",
+                        "surface-variant": "#3b332f",
+                        "surface-container-low": "#211a16",
+                        "on-tertiary-fixed-variant": "#4f4538",
+                        "secondary-fixed-dim": "#cbc8a5",
+                        "outline-variant": "#544436"
+                    },
+                    fontFamily: {
+                        "headline": ["Arnica Variable", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "0px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #130d09;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b332f;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animation states */
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .reveal-text span {
+            display: inline-block;
+            transform: translateY(110%);
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        html.lenis {
+            height: auto;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-6 max-w-none bg-[#19120e] dark:bg-[#19120e] backdrop-blur-md bg-opacity-70">
+        <img src="./assets/logo.png" alt="Toshima Logo" class="h-8 md:h-12 w-auto" />
+        <div class="hidden md:flex gap-12 items-center">
+            <a class="font-headline font-normal tracking-[0.15em] uppercase text-xs text-primary transition-colors"
+                href="#categories">Categories</a>
+            <a class="font-headline font-normal tracking-[0.15em] uppercase text-xs text-[#a18d7d] hover:text-[#eee0d9] transition-colors"
+                href="#solutions">Solutions</a>
+            <a class="font-headline font-normal tracking-[0.15em] uppercase text-xs text-[#a18d7d] hover:text-[#eee0d9] transition-colors"
+                href="#design-dev">Design &amp; Dev</a>
+            <a class="font-headline font-normal tracking-[0.15em] uppercase text-xs text-[#a18d7d] hover:text-[#eee0d9] transition-colors"
+                href="#about">About</a>
+        </div>
+        <button
+            class="font-label font-bold tracking-[0.15em] uppercase text-xs px-8 py-4 bg-primary text-white hover:bg-primary/80 transition-all duration-300">
+            Request A Sample Kit
+        </button>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-start px-12 lg:px-24 overflow-hidden pt-24">
+        <!-- Background Video -->
+        <video class="absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop playsinline>
+            <source src="./assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <!-- Overlay for text legibility -->
+        <div class="absolute inset-0 bg-black/20 z-[1]"></div>
+        
+        <div class="relative z-10 max-w-5xl w-full">
+            <div class="flex flex-col items-start gap-10 md:gap-12">
+                <h1
+                    class="font-headline text-5xl md:text-7xl lg:text-8xl font-black leading-[0.85] tracking-[0.15em] uppercase text-white text-left reveal-text shrink-0">
+                    <span class="block">We Are</span>
+                    <span class="text-primary italic block my-2 lg:my-3">Packaging</span>
+                    <span class="block">Experts.</span>
+                </h1>
+                <div class="reveal-text">
+                    <span class="block">
+                        <button class="group flex items-center gap-4 border-b border-outline/40 hover:border-primary text-white hover:text-primary transition-all duration-500 pb-2 pr-4 relative overflow-hidden">
+                            <span class="font-headline font-bold tracking-[0.15em] uppercase text-xs md:text-sm">Explore Solutions</span>
+                            <span class="material-symbols-outlined text-xl group-hover:translate-x-3 transition-transform duration-500">arrow_right_alt</span>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Categories Vertical Accordion -->
+    <section id="categories" class="min-h-screen md:h-[819px] flex flex-col md:flex-row border-y border-outline-variant/20 overflow-hidden">
+        <div
+            class="bg-surface-container-high w-full md:w-24 flex items-center justify-center py-8 md:py-0 border-r border-outline-variant/20">
+            <h2
+                class="font-label text-xs tracking-[0.15em] uppercase vertical-text md:-rotate-90 whitespace-nowrap text-primary">
+                Engineered For Precision</h2>
+        </div>
+        <!-- Category 1 -->
+        <div
+            class="group relative flex-1 min-h-[250px] md:min-h-0 overflow-hidden transition-all duration-700 ease-in-out hover:flex-[3] border-b md:border-b-0 md:border-r border-outline-variant/20">
+            <img class="absolute inset-0 w-full h-full object-cover transition-all duration-700"
+                data-alt="Luxury cosmetic bottles behind frosted glass with warm amber lighting and sharp geometric shadows"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp_ofenI8iPiJAx40yDmUqFvCOFvjNzMDG5jXKx1Ds4AnLJ1XxQ-sViUqdFcDA-oyPmBW6C-WpnkKQwvXCaKb__s8TXj9BKNHIMsQCoW9pQ7dyT5KIsnE7MNfFNCsNF3MLVNIwTqtzbPP9j3ehdfNe8u_e_0BD44-ueGvGwCvx6S0VTKxKm6UoNI0sQ5tL_Wni0HEhr0CSZ4YJTKzIBz28e-9hS1t8_LSfLAAnxaK7De8ayV3BYSZoKOPgEHU4qRfLBdvTyDS4AXU" />
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors">
+            </div>
+            <div class="absolute bottom-10 left-10 text-left">
+                <p class="font-label text-[10px] tracking-[0.15em] text-primary uppercase mb-2">Sector 01</p>
+                <h3 class="font-headline text-3xl font-bold tracking-[0.15em] uppercase text-on-surface leading-none">Cosmetics</h3>
+            </div>
+        </div>
+        <!-- Category 2 -->
+        <div
+            class="group relative flex-1 min-h-[250px] md:min-h-0 overflow-hidden transition-all duration-700 ease-in-out hover:flex-[3] border-b md:border-b-0 md:border-r border-outline-variant/20">
+            <img class="absolute inset-0 w-full h-full object-cover transition-all duration-700"
+                data-alt="Modern pharmaceutical pill packaging with precise technical alignment and clean clinical lighting on warm grey background"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqW70Adup8Bbf9xP8KVNE-QMwY4TYyfXByVUm_wtfUsDFyzL7Akk4_1uuuhcM_XJGKkOw7Suul4GwOExzX6ZtNTUvB8sPEznEeIMue9G6uHg9wZRPgFo7eCQYnK30Ry4iQtZ4yEUd1DMHu5uBHtUbKe-ixfc7v1TUYgV94KAbTXho8dgmRzLJVMtuwI3x79jJD9h1-5CWKoaTdE0TlpK1EuUOia8VgEUmNTyv7KT6qzHCeDLe6enkGy46ZPqwaXKF8ZvEz5sNe2eA" />
+            <div class="absolute inset-0 bg-surface-container-lowest/60 group-hover:bg-transparent transition-colors">
+            </div>
+            <div class="absolute bottom-10 left-10 text-left">
+                <p class="font-label text-[10px] tracking-[0.15em] text-primary uppercase mb-2">Sector 02</p>
+                <h3 class="font-headline text-3xl font-bold tracking-[0.15em] uppercase text-on-surface leading-none">Pharma</h3>
+            </div>
+        </div>
+        <!-- Category 3 -->
+        <div
+            class="group relative flex-1 min-h-[250px] md:min-h-0 overflow-hidden transition-all duration-700 ease-in-out hover:flex-[3] border-b md:border-b-0 md:border-r border-outline-variant/20">
+            <img class="absolute inset-0 w-full h-full object-cover transition-all duration-700"
+                data-alt="High-tech circuit board and hardware components on an industrial workbench with focused spot lighting"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ_8h9Fm4sju9-axTLiAcYB7tmh01DFNVIxTCCykWjiC79gqg3mDFXwW1SZzQF13v4MSPNJBlxZH2X97QYGHPsGVkNE3Kz5JHOXuxyoz1KUJNJ8k7VVYj_lLqc3RPqVN7PazLR5bNd7O33Xcz9JTImx0RzEZikm63AZn1Q0ho3iXblIC2Smg1m3leeMdC1-R_99hsrb0ne9xOUeeZgi0eY-D0wrkR2m_ihcd3NtJAR6uJZcECCQOHp-eO3lQOdDgHOB2X7n0_q1ME" />
+            <div class="absolute inset-0 bg-surface-container-lowest/60 group-hover:bg-transparent transition-colors">
+            </div>
+            <div class="absolute bottom-10 left-10 text-left">
+                <p class="font-label text-[10px] tracking-[0.15em] text-primary uppercase mb-2">Sector 03</p>
+                <h3 class="font-headline text-3xl font-bold tracking-[0.15em] uppercase text-on-surface leading-none">Tech</h3>
+            </div>
+        </div>
+        <!-- Category 4 -->
+        <div class="group relative flex-1 pl-4 md:pl-0 min-h-[250px] md:min-h-0 overflow-hidden transition-all duration-700 ease-in-out hover:flex-[3]">
+            <img class="absolute inset-0 w-full h-full object-cover transition-all duration-700"
+                data-alt="Minimalist premium retail paper bag with heavy cotton handles on a dark architectural stone surface"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWc8EbFp1zTP2Z417bl_YT67ljO1orUPIsnm9yGY3An-N1yNd_Hl-FPWhIwEH4IkiClCLUa2OpxqgygvkuJ7F1H0AK5S7VMYqYAIbySvt_bF-QZtZ-MwHXN30LMjQl3pdKvXtN9yU5AQ2Ye9kKm-uQLg-BCStp_oX7yP3uEipydpfEn5t2rD249USmKKCJGK4qWaaluukaGlDXaPLzlRa_cF1ru8wyH8jdRujVDrNztRYYj1h0xAiCnWYBzHMh7qF9f_H5rqFUYqA" />
+            <div class="absolute inset-0 bg-surface-container-lowest/60 group-hover:bg-transparent transition-colors">
+            </div>
+            <div class="absolute bottom-10 left-10 text-left">
+                <p class="font-label text-[10px] tracking-[0.15em] text-primary uppercase mb-2">Sector 04</p>
+                <h3 class="font-headline text-3xl font-bold tracking-[0.15em] uppercase text-on-surface leading-none">Retail</h3>
+            </div>
+        </div>
+    </section>
+    <!-- Horizontal Scroll Section (GSAP Pinning) -->
+    <section id="solutions" class="bg-surface-container-low overflow-hidden">
+        <div class="pin-container min-h-screen flex flex-col justify-center py-20 md:py-0">
+            <div class="px-6 md:px-12 mb-12 md:mb-20 flex justify-between items-end">
+                <div class="text-left">
+                    <p class="font-label text-xs tracking-[0.15em] text-outline mb-4 uppercase">Capabilities</p>
+                    <h2 class="font-headline text-4xl md:text-5xl font-black uppercase tracking-[0.15em] leading-none reveal-text">
+                        <span>Engineered Excellence</span></h2>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <span class="material-symbols-outlined text-primary text-4xl">arrow_right_alt</span>
+                </div>
+            </div>
+            <div class="horizontal-scroll flex gap-6 md:gap-8 px-6 md:px-12 pb-12 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar">
+                <!-- Card 1 -->
+                <div class="w-[85vw] md:min-w-[400px] md:w-auto h-[450px] md:h-[500px] shrink-0 snap-center relative overflow-hidden flex flex-col justify-end p-8 md:p-10 border-l-4 border-primary capability-card group">
+                    <img src="./assets/images/transit_packaging_box_1774597991676.png" class="absolute inset-0 w-full h-full object-cover z-0 md:group-hover:scale-110 transition-transform duration-700" alt="Transit Packaging" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-[1]"></div>
+                    <div class="relative z-10 mt-auto text-left">
+                        <span class="font-label text-3xl md:text-4xl text-primary font-black block mb-4">01</span>
+                        <h4 class="font-headline text-2xl md:text-3xl font-bold tracking-[0.15em] uppercase mb-4 text-white">Transport &amp; Transit Packaging</h4>
+                        <p class="text-white/80 leading-relaxed text-sm md:text-base">Structural integrity designed for global logistics, ensuring zero-defect delivery across harsh transit environments.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="w-[85vw] md:min-w-[400px] md:w-auto h-[450px] md:h-[500px] shrink-0 snap-center relative overflow-hidden flex flex-col justify-end p-8 md:p-10 border-l-4 border-primary capability-card group">
+                    <img src="./assets/images/retail_display_block_1774598007655.png" class="absolute inset-0 w-full h-full object-cover z-0 md:group-hover:scale-110 transition-transform duration-700" alt="Retail Display" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-[1]"></div>
+                    <div class="relative z-10 mt-auto text-left">
+                        <span class="font-label text-3xl md:text-4xl text-primary font-black block mb-4">02</span>
+                        <h4 class="font-headline text-2xl md:text-3xl font-bold tracking-[0.15em] uppercase mb-4 text-white">Retail and Shelf Ready</h4>
+                        <p class="text-white/80 leading-relaxed text-sm md:text-base">Visual dominance meets operational efficiency. Packaging that transitions seamlessly from pallet to premium display.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="w-[85vw] md:min-w-[400px] md:w-auto h-[450px] md:h-[500px] shrink-0 snap-center relative overflow-hidden flex flex-col justify-end p-8 md:p-10 border-l-4 border-primary capability-card group">
+                    <img src="./assets/images/consumer_unboxing_paper_1774598026443.png" class="absolute inset-0 w-full h-full object-cover z-0 md:group-hover:scale-110 transition-transform duration-700" alt="Consumer Unboxing" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-[1]"></div>
+                    <div class="relative z-10 mt-auto text-left">
+                        <span class="font-label text-3xl md:text-4xl text-primary font-black block mb-4">03</span>
+                        <h4 class="font-headline text-2xl md:text-3xl font-bold tracking-[0.15em] uppercase mb-4 text-white">Consumer Packaging</h4>
+                        <p class="text-white/80 leading-relaxed text-sm md:text-base">The tactile manifestation of brand identity. Precision engineered unboxing experiences for luxury goods.</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="w-[85vw] md:min-w-[400px] md:w-auto h-[450px] md:h-[500px] shrink-0 snap-center relative overflow-hidden flex flex-col justify-end p-8 md:p-10 border-l-4 border-primary capability-card group">
+                    <img src="./assets/images/fit_packaging.jpg" class="absolute inset-0 w-full h-full object-cover z-0 md:group-hover:scale-110 transition-transform duration-700" alt="Kit Packaging" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-[1]"></div>
+                    <div class="relative z-10 mt-auto text-left">
+                        <span class="font-label text-3xl md:text-4xl text-primary font-black block mb-4">04</span>
+                        <h4 class="font-headline text-2xl md:text-3xl font-bold tracking-[0.15em] uppercase mb-4 text-white">Kit Packaging</h4>
+                        <p class="text-white/80 leading-relaxed text-sm md:text-base">Intelligent internal architecture for multi-component sets, prioritizing protection and organized presentation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Spec Sheet Grid -->
+    <section id="design-dev" class="px-6 md:px-12 py-20 md:py-32 bg-surface text-left">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-1">
+            <div class="bg-surface-container-highest p-12">
+                <p class="font-label text-[10px] tracking-[0.15em] text-outline uppercase mb-6">Material Type</p>
+                <h5 class="font-headline text-2xl text-on-surface font-bold tracking-[0.15em] uppercase">FSC Certified Corrugated</h5>
+            </div>
+            <div class="bg-surface-container-highest p-12">
+                <p class="font-label text-[10px] tracking-[0.15em] text-outline uppercase mb-6">Load Capacity</p>
+                <h5 class="font-headline text-2xl text-on-surface font-bold tracking-[0.15em] uppercase">Up to 45kg</h5>
+            </div>
+            <div class="bg-surface-container-highest p-12">
+                <p class="font-label text-[10px] tracking-[0.15em] text-outline uppercase mb-6">Eco-Rating</p>
+                <h5 class="font-headline text-2xl text-on-surface font-bold tracking-[0.15em] uppercase">100% Recyclable</h5>
+            </div>
+        </div>
+    </section>
+    <!-- Form Section -->
+    <section id="about" class="px-6 md:px-12 py-20 md:py-32 bg-surface-container-lowest grid md:grid-cols-2 gap-12 md:gap-24 text-left">
+        <div>
+            <h2 class="font-headline text-6xl font-black uppercase tracking-[0.15em] mb-8 leading-none">Let's
+                work<br />together.</h2>
+            <p class="text-on-surface-variant max-w-md text-lg leading-relaxed">Connect with our structural engineers to
+                begin your prototype development. Precision is non-negotiable.</p>
+        </div>
+        <form class="space-y-12">
+            <div class="relative">
+                <label class="block font-label text-[10px] tracking-[0.15em] text-outline uppercase mb-2">Your
+                    Name</label>
+                <input
+                    class="w-full bg-transparent border-b border-outline focus:border-primary focus:ring-0 px-0 py-3 text-on-surface placeholder:text-surface-container-highest tracking-widest uppercase font-label text-sm"
+                    placeholder="LEAD ENGINEER / FOUNDER" type="text" />
+            </div>
+            <div class="relative">
+                <label class="block font-label text-[10px] tracking-[0.15em] text-outline uppercase mb-2">Corporate
+                    Email</label>
+                <input
+                    class="w-full bg-transparent border-b border-outline focus:border-primary focus:ring-0 px-0 py-3 text-on-surface placeholder:text-surface-container-highest tracking-widest uppercase font-label text-sm"
+                    placeholder="CONTACT@FIRM.COM" type="email" />
+            </div>
+            <div class="relative">
+                <label class="block font-label text-[10px] tracking-[0.15em] text-outline uppercase mb-2">Project
+                    Scope</label>
+                <textarea
+                    class="w-full bg-transparent border-b border-outline focus:border-primary focus:ring-0 px-0 py-3 text-on-surface placeholder:text-surface-container-highest tracking-widest uppercase font-label text-sm"
+                    placeholder="TELL US ABOUT YOUR REQUIREMENTS..." rows="4"></textarea>
+            </div>
+            <button
+                class="w-full md:w-auto px-16 py-5 bg-primary text-on-primary font-label text-xs tracking-[0.15em] uppercase font-bold hover:bg-primary-container transition-colors">
+                Initialize Project
+            </button>
+        </form>
+    </section>
+    <!-- Footer -->
+    <footer
+        class="w-full px-6 md:px-12 py-16 md:py-20 flex flex-col md:flex-row justify-between items-start md:items-end bg-[#130d09] dark:bg-[#130d09] border-t border-[#302824] text-left">
+        <div class="w-full md:w-auto mb-10 md:mb-0">
+            <div class="font-headline text-4xl md:text-5xl font-black text-[#eee0d9] mb-6 md:mb-8 tracking-[0.15em] uppercase">TOSHIMA</div>
+            <p class="font-['Inter'] text-[10px] tracking-[0.15em] uppercase font-light text-[#a18d7d]">
+                © 2024 TOSHIMA PACKAGING. PRECISION ENGINEERED.
+            </p>
+        </div>
+        <div class="flex flex-col md:flex-row flex-wrap gap-6 md:gap-12">
+            <a class="font-['Inter'] text-[10px] tracking-[0.15em] uppercase font-light text-[#a18d7d] hover:text-primary transition-colors duration-300"
+                href="#">Privacy Policy</a>
+            <a class="font-['Inter'] text-[10px] tracking-[0.15em] uppercase font-light text-[#a18d7d] hover:text-primary transition-colors duration-300"
+                href="#">Terms of Service</a>
+            <a class="font-['Inter'] text-[10px] tracking-[0.15em] uppercase font-light text-[#a18d7d] hover:text-primary transition-colors duration-300"
+                href="#">Sustainability</a>
+            <a class="font-['Inter'] text-[10px] tracking-[0.15em] uppercase font-light text-[#a18d7d] hover:text-primary transition-colors duration-300"
+                href="#">Global Offices</a>
+        </div>
+    </footer>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Initialize Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Link Lenis to ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Hero Reveal
+            gsap.to('.reveal-text span', {
+                y: 0,
+                duration: 1.4,
+                ease: "power4.out",
+                stagger: 0.1,
+                delay: 0.5
+            });
+
+            // 2. Navigation Reveal
+            gsap.from('nav', {
+                y: -100,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+
+            // 3. Horizontal Scroll Pinning (Capabilities)
+            let mm = gsap.matchMedia();
+            mm.add("(min-width: 768px)", () => {
+                const scrollContainer = document.querySelector('.horizontal-scroll');
+                if (scrollContainer) {
+                    const scrollWidth = scrollContainer.scrollWidth;
+                    const viewWidth = window.innerWidth;
+                    
+                    gsap.to(scrollContainer, {
+                        x: -(scrollWidth - viewWidth + 48), // Adjusting for padding
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: "#solutions",
+                            pin: true,
+                            scrub: 1,
+                            start: "top top",
+                            end: () => "+=" + scrollWidth,
+                        }
+                    });
+                }
+            });
+
+            // 4. Staggered Heading Reveals
+            const sectionHeadings = document.querySelectorAll('h2:not(.reveal-text h2)');
+            sectionHeadings.forEach(heading => {
+                gsap.from(heading, {
+                    y: 40,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    }
+                });
+            });
+
+
+
+        });
+    </script>
+</body>
+
+</html>
